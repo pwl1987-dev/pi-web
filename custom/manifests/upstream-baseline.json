@@ -1,0 +1,8 @@
+{
+  "fork": "https://github.com/pwl1987-dev/pi-web.git",
+  "upstream": "https://github.com/agegr/pi-web.git",
+  "branch": "main",
+  "baselineCommit": "f130910abf662b506b2ef2f475fc21a2fe57badc",
+  "baselineVersion": "0.15.0",
+  "syncPolicy": "inspect upstream changes in isolation; run repository checks before release"
+}

@@ -1,0 +1,26 @@
+{
+  "name": "@pwl1987/pi-web-custom",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Private Pi Web customization package with quality guardrails",
+  "type": "module",
+  "files": [
+    "bin",
+    "extensions",
+    "policies",
+    "README.md",
+    "package.json"
+  ],
+  "pi": {
+    "extensions": [
+      "./extensions/pi-quality.ts"
+    ]
+  },
+  "bin": {
+    "aios-gate": "./bin/aios-gate.mjs"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "typebox": "*"
+  }
+}

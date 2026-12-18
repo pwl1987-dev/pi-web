@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "name": "AIOS",
+  "scope": [
+    "src/backend/**",
+    "src/frontend/**",
+    "tests/**",
+    "ops/**",
+    "deploy/**"
+  ],
+  "checks": [
+    {
+      "id": "backend-format",
+      "stage": "lint",
+      "cwd": "src/backend",
+      "argv": ["gofmt", "-l", "."]
+    },
+    {
+      "id": "backend-vet",
+      "stage": "lint",
+      "cwd": "src/backend",
+      "argv": ["go", "vet", "./..."]
+    },
+    {
+      "id": "backend-test",
+      "stage": "test",
+      "cwd": "src/backend",
+      "argv": ["go", "test", "-race", "./..."],
+      "timeoutMs": 900000
+    },
+    {
+      "id": "workbench-typecheck",
+      "stage": "lint",
+      "cwd": "src/frontend/apps/workbench",
+      "argv": ["npm", "run", "typecheck"]
+    },
+    {
+      "id": "workbench-build",
+      "stage": "test",
+      "cwd": "src/frontend/apps/workbench",
+      "argv": ["npm", "run", "build"],
+      "timeoutMs": 900000
+    },
+    {
+      "id": "browser-e2e",
+      "stage": "test",
+      "cwd": "tests/e2e",
+      "argv": ["npm", "test"],
+      "timeoutMs": 900000,
+      "required": false
+    }
+  ],
+  "envAllowlist": []
+}

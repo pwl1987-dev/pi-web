@@ -1,0 +1,10 @@
+{
+  "defaultProvider": "minimax-cn",
+  "defaultModel": "MiniMax-M3.1-Flash",
+  "defaultThinkingLevel": "max",
+  "enabledModels": [
+    "minimax-cn/MiniMax-M3.1-Flash",
+    "magpie/**",
+    "zai-coding-cn/glm-5.3-flash"
+  ]
+}
